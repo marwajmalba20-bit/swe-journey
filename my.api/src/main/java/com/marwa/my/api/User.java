@@ -1,11 +1,13 @@
 package com.marwa.my.api;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Table;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.Column;
 
 @Entity
 @Table(name = "users") // يخبر قاعدة البيانات أن تسمي الجدول "users" وليس "user"
@@ -15,6 +17,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String name;
+    @Column(unique = true)
     private String email;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
@@ -23,7 +26,7 @@ public class User {
     public User() {}
 
     // 2. الباني الذي يستقبل اسمين (هذا هو الناقص عندك الآن!)
-       public User(String name, String email, String password) {
+     public User(String name, String email, String password) {
         this.name = name;
         this.email = email;
         this.password = password;
