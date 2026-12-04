@@ -26,26 +26,29 @@ public class AuthController {
     @Autowired
     private CustomUserDetailsService userDetailsService;
 
+    // 1. دالة التسجيل
     @PostMapping("/register")
     public String register(@RequestBody User user) {
+        // نتأكد أن الإيميل غير مستخدم مسبقاً
+        if(userRepository.findByEmail(user.getEmail()).isPresent()) {
+            return "Email already in use!";
+        }
+        // نشفر الباسوورد ونحفظ المستخدم
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
         return "User registered successfully!";
     }
 
-    // دالة تسجيل الدخول الجديدة
+    // 2. دالة تسجيل الدخول وإنشاء التوكن
     @PostMapping("/login")
     public String login(@RequestBody User user) {
-        // 1. التحقق من الإيميل والباسوورد
+        // التحقق من الإيميل والباسوورد
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword())
         );
-
-        // 2. إذا نجح التحقق، نجلب المستخدم ونصنع له بطاقة (Token)
-        UserDetails userDetails = userDetailsService.loadUserByUsername(user.getEmail());
-        String token = jwtService.generateToken(userDetails);
         
-        // 3. نرجع البطاقة للمستخدم
-        return token;
+        // إذا نجح، نجلب المستخدم ونصنع له توكن
+        UserDetails userDetails = userDetailsService.loadUserByUsername(user.getEmail());
+        return jwtService.generateToken(userDetails);
     }
 }

@@ -2,6 +2,7 @@ package com.marwa.my.api;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -20,7 +21,8 @@ public class UserController {
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
-        @PutMapping("/update/{id}")
+
+    @PutMapping("/update/{id}")
     public User updateUser(@PathVariable int id, @RequestBody User updatedUser) {
         User user = userRepository.findById(id).orElseThrow();
         user.setName(updatedUser.getName());
