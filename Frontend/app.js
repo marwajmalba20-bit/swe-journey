@@ -7,7 +7,7 @@ async function login() {
 
     try {
         // 1. طلب تسجيل الدخول للحصول على التوكن
-        const response = await fetch("http://localhost:8080/auth/login", {
+        const response = await fetch("https://swe-journey-1.onrender.com", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email, password: password })
@@ -19,7 +19,7 @@ async function login() {
         resultDiv.innerText = "Login successful! Fetching data...\n\n";
 
         // 2. استخدام التوكن لجلب البيانات
-        const dataResponse = await fetch("http://localhost:8080/users/all", {
+        const dataResponse = await fetch("https://swe-journey-1.onrender.com", {
             method: "GET",
             headers: { "Authorization": "Bearer " + token }
         });
